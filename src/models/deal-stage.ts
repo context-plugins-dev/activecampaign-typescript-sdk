@@ -1,0 +1,44 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { linksDealStageSchema, type LinksDealStage } from "./links-deal-stage.js";
+
+export type DealStage = {
+  cardRegion1?: string;
+  cardRegion2?: string;
+  cardRegion3?: string;
+  cardRegion4?: string;
+  cardRegion5?: string;
+  cdate?: unknown;
+  color?: string;
+  dealOrder?: string;
+  group?: string;
+  id?: string;
+  links?: LinksDealStage;
+  order?: string;
+  title?: string;
+  udate?: unknown;
+  width?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const dealStageSchema: Schema<DealStage> = s.object<DealStage>(
+  {
+    cardRegion1: s.optional(s.string()),
+    cardRegion2: s.optional(s.string()),
+    cardRegion3: s.optional(s.string()),
+    cardRegion4: s.optional(s.string()),
+    cardRegion5: s.optional(s.string()),
+    cdate: s.optional(s.unknown()),
+    color: s.optional(s.string()),
+    dealOrder: s.optional(s.string()),
+    group: s.optional(s.string()),
+    id: s.optional(s.string()),
+    links: s.optional(s.lazy(() => linksDealStageSchema)),
+    order: s.optional(s.string()),
+    title: s.optional(s.string()),
+    udate: s.optional(s.unknown()),
+    width: s.optional(s.string()),
+  },
+  { additionalProperties: s.json() },
+);

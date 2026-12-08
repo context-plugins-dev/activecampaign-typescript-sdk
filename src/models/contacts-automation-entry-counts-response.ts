@@ -1,0 +1,17 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { automationEntryCountSchema, type AutomationEntryCount } from "./automation-entry-count.js";
+
+export type ContactsAutomationEntryCountsResponse = {
+  automationEntryCounts?: AutomationEntryCount[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const contactsAutomationEntryCountsResponseSchema: Schema<ContactsAutomationEntryCountsResponse> =
+  s.object<ContactsAutomationEntryCountsResponse>(
+    {
+      automationEntryCounts: s.optional(s.array(s.lazy(() => automationEntryCountSchema))),
+    },
+    { additionalProperties: s.json() },
+  );
